@@ -1,0 +1,37 @@
+name_english,name_hindi,brand,category,description,price,gst_rate,stock_qty,unit,requires_prescription,expiry_date,reorder_level
+Paracetamol 500mg,पैरासिटामोल 500mg,Crocin,Painkiller,For fever and mild pain. Take 1-2 tablets every 4-6 hours.,25.00,5.0,200,strip,0,2027-06-30,20
+Amoxicillin 500mg,एमोक्सिसिलिन 500mg,Mox,Antibiotic,Broad-spectrum antibiotic for bacterial infections. Course of 5-7 days.,85.00,5.0,120,strip,1,2027-03-31,15
+Azithromycin 500mg,एज़िथ्रोमाइसिन 500mg,Azee,Antibiotic,Macrolide antibiotic. 3-day course for respiratory infections.,120.00,5.0,100,strip,1,2027-09-30,15
+Ibuprofen 400mg,इबुप्रोफेन 400mg,Brufen,Painkiller,Anti-inflammatory painkiller. Take with food.,40.00,5.0,180,strip,0,2027-12-31,20
+Diclofenac 50mg,डाइक्लोफेनाक 50mg,Voveran,Painkiller,Pain relief for arthritis and injury. Take after meals.,55.00,5.0,150,strip,0,2027-08-31,15
+Vitamin C 500mg,विटामिन C 500mg,Celin,Vitamin,Immunity booster. One chewable tablet daily.,30.00,5.0,250,strip,0,2028-01-31,25
+Vitamin D3 60000 IU,विटामिन D3 60000 IU,D3 Must,Vitamin,Weekly supplement for Vitamin D deficiency.,95.00,5.0,180,sachet,0,2027-11-30,20
+Vitamin B12,विटामिन B12,Neurobion,Vitamin,For nerve health and energy. One tablet daily.,110.00,5.0,140,strip,0,2027-10-31,15
+Iron + Folic Acid,आयरन + फोलिक एसिड,Autrin,Vitamin,For anaemia prevention. One tablet daily with Vitamin C.,45.00,5.0,200,strip,0,2027-12-31,25
+Pantoprazole 40mg,पैंटोप्राज़ोल 40mg,Pan-D,Antacid,For acidity and gastric reflux. Take before breakfast.,65.00,5.0,160,strip,0,2027-07-31,20
+Ranitidine 150mg,रेनिटिडीन 150mg,Zinetac,Antacid,Reduces stomach acid production. Twice daily.,35.00,5.0,200,strip,0,2027-05-31,20
+Gelusil MPS,जेलुसिल MPS,Gelusil,Antacid,Antacid and anti-flatulent. Chew 1-2 tablets after meals.,50.00,5.0,220,strip,0,2028-02-28,25
+Albendazole 400mg,एल्बेंडाज़ोल 400mg,Zentel,Antiparasitic,Deworming tablet. Single dose every 6 months.,18.00,5.0,300,strip,0,2027-12-31,30
+Mebendazole 100mg,मेबेंडाज़ोल 100mg,Mebex,Antiparasitic,Antiparasitic for roundworm and hookworm. 3-day course.,22.00,5.0,250,strip,0,2027-09-30,25
+Metformin 500mg,मेटफॉर्मिन 500mg,Glycomet,Antidiabetic,First-line treatment for type 2 diabetes. Take with meals.,30.00,5.0,180,strip,1,2027-06-30,20
+Glipizide 5mg,ग्लिपिज़ाइड 5mg,Glynase,Antidiabetic,Stimulates insulin secretion. Take before meals.,45.00,5.0,120,strip,1,2027-08-31,15
+Amlodipine 5mg,एम्लोडिपिन 5mg,Amlong,Antihypertensive,Calcium channel blocker for blood pressure control.,35.00,5.0,200,strip,1,2027-10-31,20
+Enalapril 5mg,इनालाप्रिल 5mg,Enam,Antihypertensive,ACE inhibitor for hypertension. Once daily.,40.00,5.0,160,strip,1,2027-07-31,15
+Losartan 50mg,लोसार्टन 50mg,Losar,Antihypertensive,ARB for blood pressure management. Once daily.,48.00,5.0,170,strip,1,2027-11-30,18
+Betadine Solution 100ml,बीटाडीन सॉल्यूशन 100ml,Betadine,Antiseptic,Povidone-iodine antiseptic for wounds and cuts.,85.00,12.0,140,bottle,0,2028-06-30,15
+Dettol Antiseptic 100ml,डेटॉल एंटीसेप्टिक 100ml,Dettol,Antiseptic,General antiseptic liquid for cuts and disinfection.,75.00,12.0,160,bottle,0,2028-03-31,20
+Savlon Cream 50g,सेवलॉन क्रीम 50g,Savlon,Antiseptic,Antiseptic and pain relief cream for minor wounds.,60.00,12.0,180,tube,0,2027-12-31,20
+Electral ORS,इलेक्ट्रल ORS,Electral,ORS / Rehydration,Oral rehydration salts. Mix one sachet in 1 litre water.,22.00,5.0,350,sachet,0,2028-01-31,30
+Pedialyte ORS,पीडियालाइट ORS,Pedialyte,ORS / Rehydration,Paediatric ORS for dehydration. One sachet per use.,28.00,5.0,280,sachet,0,2027-12-31,30
+Ashwagandha Capsules,अश्वगंधा कैप्सूल,Himalaya,Ayurvedic,Stress relief and energy booster. Two capsules daily.,180.00,12.0,120,bottle,0,2028-06-30,15
+Chyawanprash 500g,च्यवनप्राश 500g,Dabur,Ayurvedic,Traditional immunity booster. One spoon daily.,250.00,12.0,100,bottle,0,2027-12-31,12
+Triphala Tablets,त्रिफला टैबलेट,Patanjali,Ayurvedic,Digestive health supplement. Two tablets at bedtime.,95.00,12.0,200,strip,0,2028-03-31,20
+Ciprofloxacin 500mg,सिप्रोफ्लॉक्सासिन 500mg,Ciplox,Antibiotic,Fluoroquinolone antibiotic for UTI and GI infections.,90.00,5.0,100,strip,1,2027-06-30,12
+Cetirizine 10mg,सेटिरिज़ीन 10mg,Cetzine,Painkiller,Antihistamine for allergies and cold. Once daily.,20.00,5.0,300,strip,0,2027-12-31,30
+ORS + Zinc,ORS + ज़िंक,Zincovit,ORS / Rehydration,Zinc supplement with ORS for diarrhoea management.,32.00,5.0,200,sachet,0,2028-01-31,25
+Insulin Glargine,इंसुलिन ग्लार्जिन,Lantus,Antidiabetic,Long-acting insulin. Inject once daily. Keep refrigerated.,850.00,0.0,40,bottle,1,2027-03-31,8
+Cough Syrup 100ml,कफ सिरप 100ml,Benadryl,Painkiller,For dry cough and throat irritation. 10ml three times daily.,65.00,5.0,180,bottle,0,2027-09-30,20
+Povidone Iodine Ointment,पोविडोन आयोडीन ऑइंटमेंट,Betadine,Antiseptic,Antiseptic ointment for wound healing. Apply twice daily.,55.00,12.0,150,tube,0,2028-06-30,18
+Calcium + Vitamin D3,कैल्शियम + विटामिन D3,Shelcal,Vitamin,For bone strength. One tablet daily after meals.,140.00,5.0,160,strip,0,2027-12-31,15
+Omeprazole 20mg,ओमेप्राज़ोल 20mg,Omez,Antacid,Proton pump inhibitor for acidity. Take before breakfast.,42.00,5.0,190,strip,0,2027-08-31,20
+Telmisartan 40mg,टेल्मिसार्टन 40mg,Telma,Antihypertensive,ARB for blood pressure. Once daily.,52.00,5.0,140,strip,1,2027-10-31,15

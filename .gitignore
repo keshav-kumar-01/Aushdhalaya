@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/*.db
+data/invoices/
+data/prescriptions/
+.env
+*.log
+srs_content.txt
