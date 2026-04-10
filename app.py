@@ -36,79 +36,96 @@ st.markdown("""
 <style>
     /* ─── Root Theme ─────────────────────────────────────────────── */
     :root {
-        --primary: #1B8A3D;
-        --primary-light: #2ECC71;
-        --primary-dark: #0F6B2C;
-        --accent: #F39C12;
-        --bg-dark: #0E1117;
-        --card-bg: rgba(30, 35, 45, 0.85);
-        --text-primary: #FAFAFA;
-        --text-secondary: #A0ADB8;
-        --border: rgba(255,255,255,0.08);
-        --success: #27AE60;
-        --warning: #F39C12;
-        --danger: #E74C3C;
+        --primary: #00E5FF; /* Electric Cyan */
+        --primary-light: #84FFFF;
+        --primary-dark: #00838F;
+        --accent: #18FFFF;
+        --bg-dark: #070B14; /* Deep Abyss */
+        --card-bg: rgba(15, 23, 42, 0.55);
+        --text-primary: #FFFFFF;
+        --text-secondary: #94A3B8;
+        --glass-border: rgba(255, 255, 255, 0.08); /* Frosted Border */
+        --success: #00E676;
+        --warning: #FFD600;
+        --danger: #FF1744;
     }
 
     /* ─── Global ─────────────────────────────────────────────────── */
     .stApp {
-        background: linear-gradient(135deg, #0E1117 0%, #1a1f2e 50%, #0E1117 100%);
+        background: radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.05), transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(24, 255, 255, 0.03), transparent 40%),
+                    #070B14;
     }
 
     /* ─── Sidebar ────────────────────────────────────────────────── */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0a1628 0%, #0E1117 100%);
-        border-right: 1px solid var(--border);
+        background: rgba(7, 11, 20, 0.6) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-right: 1px solid var(--glass-border) !important;
     }
 
     section[data-testid="stSidebar"] .stMarkdown h1,
     section[data-testid="stSidebar"] .stMarkdown h2,
     section[data-testid="stSidebar"] .stMarkdown h3 {
-        color: var(--primary-light) !important;
+        background: linear-gradient(135deg, #00E5FF, #00838F);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
     }
 
-    /* ─── Cards ──────────────────────────────────────────────────── */
-    div[data-testid="stExpander"] {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        backdrop-filter: blur(10px);
+    /* ─── Containers & Cards (Glassmorphism) ─────────────── */
+    [data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stExpander"], div[data-testid="stMetric"] {
+        background: var(--card-bg) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25) !important;
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"]:hover {
+        transform: translateY(-4px) !important;
+        border-color: rgba(0, 229, 255, 0.3) !important;
+        box-shadow: 0 12px 40px 0 rgba(0, 229, 255, 0.1) !important;
     }
 
     /* ─── Buttons ────────────────────────────────────────────────── */
     .stButton > button {
-        border-radius: 8px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        backdrop-filter: blur(8px);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-transform: uppercase;
     }
 
     .stButton > button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        border-color: var(--primary);
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+        transform: translateY(-2px);
     }
 
     .stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        background: linear-gradient(135deg, #00B4DB, #0083B0);
         color: white;
         border: none;
-    }
-
-    /* ─── Metrics ────────────────────────────────────────────────── */
-    div[data-testid="stMetric"] {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 16px;
-        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 180, 219, 0.4);
     }
 
     div[data-testid="stMetric"] label {
         color: var(--text-secondary) !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
     }
 
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-        color: var(--primary-light) !important;
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.3) !important;
     }
 
     /* ─── Form inputs ────────────────────────────────────────────── */
@@ -116,92 +133,118 @@ st.markdown("""
     .stNumberInput > div > div > input,
     .stSelectbox > div > div,
     .stTextArea textarea {
-        border-radius: 8px !important;
-        border: 1px solid var(--border) !important;
-        background: rgba(20, 25, 35, 0.8) !important;
+        border-radius: 10px !important;
+        border: 1px solid var(--glass-border) !important;
+        background: rgba(10, 15, 25, 0.6) !important;
+        color: white !important;
+    }
+    
+    .stTextInput > div > div > input:focus {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 1px var(--primary) !important;
     }
 
     /* ─── Tabs ───────────────────────────────────────────────────── */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 12px;
         background: transparent;
     }
 
     .stTabs [data-baseweb="tab"] {
-        border-radius: 8px 8px 0 0;
-        padding: 8px 20px;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
+        border-radius: 10px 10px 0 0;
+        padding: 10px 24px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--glass-border);
+        border-bottom: none;
+        font-weight: 600;
     }
 
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, var(--primary-dark), var(--primary)) !important;
+        background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(0, 131, 143, 0.15)) !important;
+        border-bottom: 2px solid var(--primary) !important;
+        color: var(--primary) !important;
     }
 
     /* ─── Data frames ────────────────────────────────────────────── */
     .stDataFrame {
         border-radius: 12px;
         overflow: hidden;
+        border: 1px solid var(--glass-border);
     }
 
     /* ─── Badge styles ───────────────────────────────────────────── */
     .badge-in-stock {
-        background: linear-gradient(135deg, #27AE60, #2ECC71);
-        color: white;
+        background: linear-gradient(135deg, #10B981, #34D399); /* Accessible Green */
+        color: #064E3B; /* High contrast text */
         padding: 4px 12px;
         border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.8rem;
+        font-weight: 700;
     }
     .badge-low-stock {
-        background: linear-gradient(135deg, #E67E22, #F39C12);
-        color: white;
+        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        color: #78350F;
         padding: 4px 12px;
         border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.8rem;
+        font-weight: 700;
     }
     .badge-out-of-stock {
-        background: linear-gradient(135deg, #C0392B, #E74C3C);
-        color: white;
+        background: linear-gradient(135deg, #EF4444, #F87171);
+        color: #450A0A;
         padding: 4px 12px;
         border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.8rem;
+        font-weight: 700;
     }
     .badge-prescription {
-        background: linear-gradient(135deg, #8E44AD, #9B59B6);
-        color: white;
+        background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+        color: #2E1065;
         padding: 4px 12px;
         border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.8rem;
+        font-weight: 700;
     }
 
     /* ─── Hero section ───────────────────────────────────────────── */
     .hero-container {
-        background: linear-gradient(135deg, rgba(27,138,61,0.15), rgba(46,204,113,0.08));
-        border: 1px solid rgba(46,204,113,0.2);
-        border-radius: 16px;
-        padding: 2rem;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 229, 255, 0.15);
+        border-radius: 20px;
+        padding: 3rem 2rem;
         text-align: center;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 32px rgba(0, 229, 255, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-container::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle at center, rgba(0, 229, 255, 0.05) 0%, transparent 50%);
+        pointer-events: none;
     }
     .hero-title {
-        font-size: 2.5rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #2ECC71, #27AE60);
+        font-size: 3.2rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #00E5FF, #FFFFFF);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+        text-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
     }
     .hero-subtitle {
-        color: var(--text-secondary);
-        font-size: 1.1rem;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+        font-weight: 500;
     }
     .hero-tagline {
         color: var(--accent);
-        font-size: 1rem;
+        font-size: 1.1rem;
         font-style: italic;
         margin-top: 0.5rem;
     }

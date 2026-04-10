@@ -32,11 +32,11 @@ init_cart()
 
 # ─── Header ─────────────────────────────────────────────────────────
 st.markdown("""
-<div style="text-align:center; margin-bottom:1rem;">
-    <h1 style="background: linear-gradient(135deg, #2ECC71, #27AE60); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2rem;">
-        ⚙️ Admin Dashboard — प्रशासक डैशबोर्ड
+<div style="text-align:center; margin-bottom:2.5rem; padding: 2rem; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(0, 229, 255, 0.1); border-radius: 20px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+    <h1 style="background: linear-gradient(135deg, #00E5FF, #FFFFFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; font-weight: 900; letter-spacing: -1px; text-shadow: 0 0 15px rgba(0, 229, 255, 0.2); margin-bottom: 0.5rem;">
+        ⚙️ Admin Dashboard — व्यवस्थापक
     </h1>
-    <p style="color: #A0ADB8;">Manage inventory, orders, EV fleet, and analytics</p>
+    <p style="color: #94A3B8; font-size: 1.15rem; font-weight: 500;">Manage inventory, orders, EV fleet, and analytics</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -420,7 +420,7 @@ with tab_analytics:
                 daily = df_active.groupby(df_active["created_at"].dt.date)["total_amount"].sum().reset_index()
                 daily.columns = ["Date", "Revenue"]
                 fig = px.line(daily, x="Date", y="Revenue", markers=True,
-                              color_discrete_sequence=["#2ECC71"])
+                              color_discrete_sequence=["#26A69A"])
                 fig.update_layout(
                     plot_bgcolor="rgba(0,0,0,0)",
                     paper_bgcolor="rgba(0,0,0,0)",
@@ -493,7 +493,7 @@ with tab_analytics:
             cat_counts = med_df["category"].value_counts().reset_index()
             cat_counts.columns = ["Category", "Count"]
             fig5 = px.bar(cat_counts, x="Category", y="Count",
-                          color_discrete_sequence=["#2ECC71"])
+                              color_discrete_sequence=["#26A69A"])
             fig5.update_layout(
                 plot_bgcolor="rgba(0,0,0,0)",
                 paper_bgcolor="rgba(0,0,0,0)",

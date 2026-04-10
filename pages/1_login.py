@@ -15,22 +15,34 @@ st.set_page_config(page_title="Login — Aushdhalaya", page_icon="🔐", layout=
 st.markdown("""
 <style>
     .stApp {
-        background: linear-gradient(135deg, #0E1117 0%, #1a1f2e 50%, #0E1117 100%);
+        background: radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.05), transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(24, 255, 255, 0.03), transparent 40%),
+                    #070B14;
     }
     .auth-header {
         text-align: center;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
+        padding: 2rem;
+        background: rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(0, 229, 255, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
     .auth-title {
-        font-size: 2rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #2ECC71, #27AE60);
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #00E5FF, #FFFFFF);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        letter-spacing: -1px;
+        text-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        margin-bottom: 0.5rem;
     }
     .auth-subtitle {
-        color: #A0ADB8;
-        font-size: 0.95rem;
+        color: #94A3B8;
+        font-size: 1.15rem;
+        font-weight: 500;
     }
 </style>
 """, unsafe_allow_html=True)

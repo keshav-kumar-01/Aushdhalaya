@@ -10,6 +10,55 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from modules.medicine import get_all_medicines, get_medicine_by_id, get_categories
 from modules.cart import add_to_cart, get_cart_count, init_cart
 from config import MEDICINE_CATEGORIES
+import base64
+
+@st.cache_data
+def get_image_base64(medicine_name, category):
+    # Mapping for exact or specific medicine names to their unique images added by user
+    name_to_file = {
+        "Albendazole 400mg": "Albendazole-DS-Tablet.jpg",
+        "Amlodipine 5mg": "Amlodipine.jpg",
+        "Amoxicillin 500mg": "Amoxicillin.jpeg",
+        "Ashwagandha Capsules": "Ashwagandha Capsules.jpg",
+        "Azithromycin 500mg": "Azithromycin.jpg",
+        "Calcium + Vitamin D3": "Calcium+VitD3.jpg",
+        "Cetirizine 10mg": "Cetirizine-10mg.jpg",
+        "Chyawanprash 500g": "Chyawanprash.jpg",
+        "Ciprofloxacin 500mg": "Ciprofloxacin.jpg",
+        "Cough Syrup 100ml": "Cough Syrup 100ml.jpg",
+        "Dettol Antiseptic 100ml": "Dettol Antiseptic 100ml.jpg",
+        "Diclofenac 50mg": "Diclofenac 50mg.jpg",
+        "Electral ORS": "Electral.jpg",
+        "Enalapril 5mg": "Enalapril 5mg.jpg",
+        "Betadine Solution 100ml": "betadinesol.jpg"
+    }
+
+    # Fallback mapping to generated category-based images
+    cat_to_file = {
+        "Pain Relief": "pain_relief.png",
+        "First Aid": "first_aid.png",
+        "Vitamins & Supplements": "vitamins.png",
+        "Cold & Cough": "cough_syrup.png",
+        "Fever": "fever.png",
+        "Diabetes": "diabetes.png",
+        "Heart": "heart.png",
+        "Antibiotics": "antibiotics.png"
+    }
+    
+    filename = name_to_file.get(medicine_name)
+    if not filename:
+        filename = cat_to_file.get(category, "pain_relief.png")
+        
+    filepath = os.path.join(os.path.dirname(__file__), "..", "assets", "images", filename)
+    try:
+        with open(filepath, "rb") as f:
+            data = f.read()
+            ext = filename.split('.')[-1].lower()
+            mime = "image/jpeg" if ext in ["jpg", "jpeg"] else ("image/png" if ext == "png" else "image/gif")
+            return f"data:{mime};base64,{base64.b64encode(data).decode('utf-8')}"
+    except Exception:
+        # Fallback to an empty transparent image
+        return "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
 st.set_page_config(page_title="Catalogue — Aushdhalaya", page_icon="🏪", layout="wide")
 
@@ -17,11 +66,11 @@ init_cart()
 
 # ─── Header ─────────────────────────────────────────────────────────
 st.markdown("""
-<div style="text-align:center; margin-bottom:1.5rem;">
-    <h1 style="background: linear-gradient(135deg, #2ECC71, #27AE60); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2rem;">
+<div style="text-align:center; margin-bottom:2.5rem; padding: 2rem; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(0, 229, 255, 0.1); border-radius: 20px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+    <h1 style="background: linear-gradient(135deg, #00E5FF, #FFFFFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; font-weight: 900; letter-spacing: -1px; text-shadow: 0 0 15px rgba(0, 229, 255, 0.2); margin-bottom: 0.5rem;">
         🏪 Medicine Catalogue — दवाई कैटलॉग
     </h1>
-    <p style="color: #A0ADB8;">Browse our complete range of medicines with bilingual support</p>
+    <p style="color: #94A3B8; font-size: 1.15rem; font-weight: 500;">Browse our complete range of medicines with bilingual support</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -81,8 +130,21 @@ else:
                         hindi_cat = MEDICINE_CATEGORIES.get(med["category"], "")
                         st.caption(f"📂 {med['category']} {f'| {hindi_cat}' if hindi_cat else ''}")
 
+                        # Image Section (Accessible & Styled)
+                        img_path = med.get("image_path")
+                        if not img_path:
+                            # Use specific image if exists, else generated local category images
+                            img_path = get_image_base64(med["name_english"], med["category"])
+                        
+                        # Use raw HTML for hover effects and accessible alt tags
+                        st.markdown(f'''
+                        <div style="width:100%; height:160px; overflow:hidden; border-radius:10px; margin-bottom:15px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.05);">
+                            <img src="{img_path}" alt="{med["name_english"]} ({med["category"]})" aria-label="Image of {med["name_english"]}" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"/>
+                        </div>
+                        ''', unsafe_allow_html=True)
+
                         # Medicine name
-                        st.markdown(f"#### {med['name_english']}")
+                        st.markdown(f"<h4 style='color: #F8FAFC; margin-bottom: 2px;'>{med['name_english']}</h4>", unsafe_allow_html=True)
                         if med.get("name_hindi"):
                             st.caption(f"🇮🇳 {med['name_hindi']}")
 
